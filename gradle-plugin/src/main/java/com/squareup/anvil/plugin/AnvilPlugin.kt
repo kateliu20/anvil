@@ -582,10 +582,11 @@ internal fun KotlinCompilation<*>.sourceSetName() =
     // In KGP and Java, we get `debugAndroidTest`, but in AGP we get `androidTestDebug`.
     // The KSP and KAPT configuration names are derived from the AGP name.
     is KotlinJvmAndroidCompilation ->
-      comp.androidVariant.sourceSets
+      comp.androidVariant?.sourceSets
         // For ['debug', 'androidTest', 'debugAndroidTest'], the last name is always the one we want.
-        .last()
-        .name
+        ?.last()
+        ?.name
+        ?: comp.name
     is KotlinJvmCompilation -> comp.name
     else -> name
   }
